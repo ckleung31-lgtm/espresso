@@ -15,11 +15,15 @@
   const DOSE_MAX = 22;
   const DOSE_DEFAULT = 18.0;
 
+  // 安全地讀取數值（處理逗號、空白、超出範圍）
   function getDose() {
-    let value = parseFloat(doseInput.value);
+    let raw = String(doseInput.value).replace(",", ".");
+    let value = parseFloat(raw);
+
     if (isNaN(value)) value = DOSE_DEFAULT;
+
+    // Clamp 限制在 15 - 22
     value = Math.min(DOSE_MAX, Math.max(DOSE_MIN, value));
-    // 1 位小數
     return Math.round(value * 10) / 10;
   }
 
@@ -36,7 +40,6 @@
       totalTime: recipe.totalTime,
       pressure: recipe.pressure,
       flowNote: recipe.flowNote,
-      // 流速 ml/s（以 yield / 總時間估算，預浸時間唔計入注水段）
       flowRate: recipe.totalTime > 0
         ? Math.round((yieldG / recipe.totalTime) * 100) / 100
         : 0
@@ -48,7 +51,8 @@
     const flavor   = flavorSelect.value;
     const dose     = getDose();
 
-    doseInput.value = dose.toFixed(1);
+    // 注意：呢度絕對唔好寫 doseInput.value = dose.toFixed(1);
+    // 否則會干擾手機鍵盤打字。
 
     const recipe = getEspressoRecipe(cupStyle, flavor);
 
@@ -68,18 +72,27 @@
     }
   }
 
+  // ======================================
+  // EVENT LISTENERS
+  // ======================================
   cupStyleEl.addEventListener("change", update);
   flavorSelect.addEventListener("change", update);
 
+  // 1. 打字時：純粹監聽，唔改 value，唔阻止輸入
   doseInput.addEventListener("input", function () {
-    const raw = parseFloat(doseInput.value);
-    if (isNaN(raw)) return;
-    if (raw < DOSE_MIN || raw > DOSE_MAX) return;
+    if (doseInput.value.trim() !== "") {
+      update();
+    }
+  });
+
+  // 2. 離開輸入框時：先至統一轉做 1 位小數
+  doseInput.addEventListener("blur", function () {
+    const finalDose = getDose();
+    doseInput.value = finalDose.toFixed(1);
     update();
   });
 
-  doseInput.addEventListener("blur", update);
-
+  // 初始化
   doseInput.value = DOSE_DEFAULT.toFixed(1);
   update();
 
