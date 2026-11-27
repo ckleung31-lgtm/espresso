@@ -1,0 +1,188 @@
+/* ========================================
+   Green Door Coffee
+   espresso/style.css
+======================================== */
+
+:root {
+  --bg: #f5f2eb;
+  --card: #ffffff;
+  --soft: #f1eee8;
+  --border: #e5dfd3;
+  --text: #2a2722;
+  --muted: #7d766d;
+  --accent: #9c8b6b;
+  --radius: 18px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  line-height: 1.7;
+  padding: 40px 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 920px; margin: 0 auto; }
+
+.hero { margin-bottom: 40px; }
+
+.hero h1 {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+
+.hero-subtitle {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 680px;
+}
+
+.control-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow);
+}
+
+.control-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.field { display: flex; flex-direction: column; }
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.field select,
+.field input[type="number"] {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--soft);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text);
+  transition: 0.2s ease;
+  width: 100%;
+}
+
+.field select:focus,
+.field input[type="number"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+}
+
+.field input[type="number"]::-webkit-outer-spin-button,
+.field input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.field input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+
+.field select {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) calc(50% - 2px),
+    calc(100% - 14px) calc(50% - 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 40px;
+}
+
+.result { display: flex; flex-direction: column; gap: 24px; }
+
+.result-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.analysis { font-size: 15px; line-height: 1.8; }
+
+.analysis-highlight {
+  margin-top: 18px;
+  padding-left: 18px;
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.recipe-item {
+  background: var(--soft);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.recipe-item h3 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.recipe-item p { font-size: 16px; font-weight: 500; line-height: 1.5; }
+
+.recipe-item .note {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.placeholder {
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+@media (max-width: 640px) {
+  body { padding: 20px 14px; }
+  .hero h1 { font-size: 28px; }
+  .control-panel, .result-section { padding: 22px; }
+  .recipe-grid { grid-template-columns: 1fr; }
+}

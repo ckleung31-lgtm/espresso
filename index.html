@@ -1,42 +1,71 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-HK">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Green Door Espresso</title>
-  <link rel="stylesheet" href="espresso.css" />
+  <title>Green Door Coffee · Espresso Recipe</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<div class="container">
-  <div class="hero">
-    <p class="eyebrow">Green Door Coffee</p>
-    <h1 class="hero-title">Green Door Espresso</h1>
-    <p class="hero-subtitle">
-      Espresso extraction philosophies, flavour-focused recipes, and modern dial-in guidance.
-      <br>
-      義式濃縮沖煮哲學、現代萃取結構、與風味導向調整建議。
-    </p>
-  </div>
-
-  <div class="control-panel">
-    <div class="control-grid">
-      <div class="field">
-        <label>咖啡豆 · Coffee</label>
-        <select id="coffeeSelect"></select>
-      </div>
-      <div class="field">
-        <label>沖煮哲學 · Espresso Philosophy</label>
-        <select id="philosophySelect"></select>
-      </div>
+  <div class="container">
+    <div class="hero">
+      <p class="eyebrow">Green Door Coffee</p>
+      <h1>Espresso 配方 · Espresso Recipe</h1>
+      <p class="hero-subtitle">
+        按杯型與風味意向設計的 Espresso 沖煮參數。
+        <br>
+        Espresso parameters designed around cup style and flavour intention.
+      </p>
     </div>
   </div>
 
-  <div id="result"></div>
-</div>
+  <main class="container">
 
-<script src="espressoData.js"></script>
-<script src="espressoApp.js"></script>
+    <section class="control-panel">
+      <div class="control-grid">
 
+        <div class="field">
+          <label for="cupStyle">杯型 · Cup Style</label>
+          <select id="cupStyle">
+            <option value="ristretto">Ristretto（1:1.5）</option>
+            <option value="classic" selected>Classic（1:2）</option>
+            <option value="lungo">Lungo（1:3）</option>
+            <option value="turbo">Turbo（高流速）</option>
+            <option value="milk">Milk-based（加奶）</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="doseInput">粉量 · Dose (g)（15–22g）</label>
+          <input id="doseInput" type="number" min="15" max="22" step="0.1" value="18.0" inputmode="decimal" />
+        </div>
+
+        <div class="field">
+          <label for="flavorSelect">風味意向 · Flavour Intention</label>
+          <select id="flavorSelect">
+            <option value="clarity">清晰果酸 · Bright / Clear Acidity</option>
+            <option value="balanced" selected>平衡 · Balanced</option>
+            <option value="body">厚重朱古力 · Heavy Body / Chocolate</option>
+            <option value="funky">發酵感 · Funky / Fermentation</option>
+          </select>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="result-wrapper">
+      <div id="resultPlaceholder" class="placeholder">
+        Select a cup style, dose, and flavour intention
+        to explore espresso recipe.
+      </div>
+      <div id="result" class="result"></div>
+    </section>
+
+  </main>
+
+  <script src="data.js"></script>
+  <script src="renderer.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
