@@ -35,6 +35,13 @@ body {
   font-weight: 700;
   letter-spacing: -0.03em;
   margin-bottom: 10px;
+  margin-top: 5px;
+}
+
+.version-info {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
 }
 
 .hero-subtitle {
@@ -70,7 +77,7 @@ body {
 }
 
 .field select,
-.field input[type="number"] {
+.field input[type="text"] {
   appearance: none;
   -webkit-appearance: none;
   background: var(--soft);
@@ -85,19 +92,11 @@ body {
 }
 
 .field select:focus,
-.field input[type="number"]:focus {
+.field input[type="text"]:focus {
   outline: none;
   border-color: var(--accent);
   background: #fff;
 }
-
-.field input[type="number"]::-webkit-outer-spin-button,
-.field input[type="number"]::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-.field input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 
 .field select {
   background-image:
